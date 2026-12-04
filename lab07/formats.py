@@ -25,6 +25,7 @@ def parse_settings(lines):
                 else:
                     continue
                 value = value.strip()
+                value = value.replace(',', '.')
                 if value == "":
                     flag = False
                     data = []
@@ -34,6 +35,9 @@ def parse_settings(lines):
                 else:
                     if if_bool(value):
                         value = bool(value)
+                    else:
+                        if if_float(value):
+                            value = float(value)
                 records[key] = value
             else:
                 data.append(line[4:])
@@ -46,6 +50,13 @@ def parse_settings(lines):
 def if_int(string):
     try:
         int(string)
+        return True
+    except ValueError:
+        return False
+
+def if_float(string):
+    try:
+        float(string)
         return True
     except ValueError:
         return False
@@ -63,4 +74,4 @@ def records_to_json(records):
     return 0
 
 print(csv_to_records("id, город \n1, Азов \n2,Шахты\n"))
-print(parse_settings(["# отчёт", "title: Отчёт за март", "decimals: 1", "active: true", "columns:", "  - город", "  - цена"]))
+print(parse_settings(["# отчёт", "title: Отчёт за март", "decimals: 1,3", "active: true", "columns:", "  - город", "  - цена"]))
