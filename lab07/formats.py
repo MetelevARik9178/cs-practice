@@ -70,8 +70,7 @@ def if_bool(string):
 def merge_by_key(rows, extra, key):
     if rows[0][key] in extra:
         extra_pair = list(extra[rows[0][key]].items())
-        
-        rows[0][extra_pair[0][0]] = rows[0].get(extra_pair[0][1], extra_pair[0][1])
+        rows[0][extra_pair[0][0]] = rows[0].get(rows[0][extra_pair[0][0]], extra_pair[0][1])
     return(rows)
 
 def records_to_json(records):
