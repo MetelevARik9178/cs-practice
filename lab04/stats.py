@@ -1,7 +1,7 @@
 import sys
 
 def parse_record(line):
-    line = line.split(';').split()
+    line = line.split(';').replace(' ', '')
     if len(line) == 3:
         if line[0] != '':
             if line[1] != '':
