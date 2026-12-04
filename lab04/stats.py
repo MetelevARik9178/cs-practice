@@ -7,7 +7,7 @@ def parse_record(line):
             if line[1] != '':
                 if if_float(line[1]):
                     if line[2] != '':
-                        return {'city': line[0], 'temp': float(line[1]), 'date': line[2]}
+                        return {'city': line[0], 'temperature': float(line[1]), 'date': line[2]}
                     else:
                         raise ValueError('Нет даты')
                 else:
@@ -36,7 +36,7 @@ def average_by_city(records):
     i = {}
     for record in records:
         i[record['city']] = i.get(record['city'], 0) + 1
-        average_temp[record['city']] = round((average_temp.get(record['city'], 0) * (i[record['city']] - 1) + record['temp']) / i[record['city']], 1)
+        average_temp[record['city']] = round((average_temp.get(record['city'], 0) * (i[record['city']] - 1) + record['temperature']) / i[record['city']], 1)
     return average_temp
 
 def warmest_city(records):
