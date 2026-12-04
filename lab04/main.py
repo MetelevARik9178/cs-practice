@@ -15,6 +15,6 @@ best = ""
 for city in total:
     if best == "" or total[city] / count[city] > total[best] / count[best]:
         best = city
-print(len(lines))
-print(len_lines - len(lines))
+print(len(read_valid(lines)))
+print(len(read_valid(lines)) - len(lines))
 print(total[best] / count[best])
