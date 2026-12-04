@@ -16,7 +16,7 @@ def parse_settings(lines):
     flag = True
     data = []
     for line in lines:
-        if line != "":
+        if line != "" and line != None:
             if flag:
                 if line[0] == '#':
                     continue
