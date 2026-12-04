@@ -1,6 +1,7 @@
 import sys
 
 lines = sys.stdin.read().splitlines()
+len_lines = len(lines)
 total = {}
 count = {}
 for line in lines:
@@ -12,5 +13,5 @@ for city in total:
     if best == "" or total[city] / count[city] > total[best] / count[best]:
         best = city
 print(len(lines))
-print(0)
+print(len_lines - len(lines))
 print(total[best] / count[best])
