@@ -68,10 +68,15 @@ def if_bool(string):
         False
 
 def merge_by_key(rows, extra, key):
-    return 0
+    if rows[0][key] in extra:
+        extra_pair = list(extra[rows[0][key]].items())
+        
+        rows[0][extra_pair[0][0]] = rows[0].get(extra_pair[0][1], extra_pair[0][1])
+    return(rows)
 
 def records_to_json(records):
     return 0
 
 print(csv_to_records("id, город \n1, Азов \n2,Шахты\n"))
 print(parse_settings(["# отчёт", "title: Отчёт за март", "decimals: 1,3", "active: true", "columns:", "  - город", "  - цена"]))
+print(merge_by_key([{"id": "1", "город": "Азов"}], {"1": {"регион": "Ростовская"}}, "id"))
