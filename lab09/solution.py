@@ -16,10 +16,10 @@ def vector_report(values):
     }
     
 def change_vector(values):
-    values = np.array(values)
+    values = np.array(values).astype(float)
     val_copy = values.copy()
-    val_copy[1:4] = 99
-    val_copy[5::2] = -1
+    val_copy[2:4] = 99
+    val_copy[::2] = -1
     return val_copy.tolist()
 
 def cap_above(values, limit):
