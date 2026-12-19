@@ -65,7 +65,7 @@ def if_bool(string):
     if string == "true" or string == "false":
         return True
     else:
-        False
+        return False
 
 def merge_by_key(rows, extra, key):
     if rows[0][key] in extra:
