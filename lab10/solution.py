@@ -17,10 +17,10 @@ def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, va
     return matrixnp.tolist()
 
 def matrix_vector_product(matrix, vector):
-    return (matrix @ vector).tolist()
+    return (numpy.array(matrix) @ numpy.array(vector)).tolist()
 
 def matrix_multiply(left, right):
-    return (left @ right).tolist()
+    return (numpy.array(left) @ numpy.array(right)).tolist()
 
 def transpose_matrix(matrix):
     matrixnp = numpy.array(matrix)
