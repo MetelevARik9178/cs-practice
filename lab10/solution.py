@@ -30,10 +30,10 @@ def solve_system(matrix, vector):
     return numpy.linalg.solve(matrix, vector).tolist()
 
 def tensor_channel_mean(tensor):
-    return tensor.mean(axis=-1).tolist()
+    return numpy.array(tensor).mean(axis=-1).tolist()
 
 def point_distance(first, second):
-    return numpy.linalg.norm(first, second)
+    return numpy.linalg.norm(numpy.array(first), numpy.array(second))
 
 
 print(make_table(2, 3))
