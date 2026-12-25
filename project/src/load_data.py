@@ -1,5 +1,7 @@
-import analysis
-# import numpy
+import analysis as ana
+import matplotlib.pyplot as plt
+import numpy as np
+from pathlib import Path
 
 csv = open("data/House_Rent_Dataset.csv")
 big_list = []
@@ -32,15 +34,54 @@ for line in csv:
             i += 1
         big_list.append(string_dictionary)
 
-war = analysis.Mumbai_vs_Kolkata(big_list)
+values = np.array(ana.rent(big_list))
 
-# values = np.array(analysis.rent(big_list))
+print(values.shape)
+print(values.mean(), values.max())
+
+above_average = values[values > values.mean()]
+
+print(len(above_average))
+
+table = np.array(ana.rent_size(big_list))
+
+print(table.shape)
+print(table[:5, :2])
+
+war = ana.Mumbai_vs_Kolkata(big_list)
 
 with open('results/answers.txt', 'w', encoding='utf-8') as f:
     print('Строк прочитано: %d' %hml, file=f)
-    print('Среднее количество комнат: %4.2f' %analysis.mid_BHK(big_list), file=f)
-    print('Город с самой дорогой недвижемостью: %s' %analysis.category_with_the_biggest(big_list), file=f)
-    print('Общая площадь недвижемости, выставленная в мае: %d квадратных футов' %analysis.count_size_may(big_list), file=f)
+    print('Среднее количество комнат: %4.2f' %ana.mid_BHK(big_list), file=f)
+    print('Город с самой дорогой недвижемостью: %s' %ana.category_with_the_biggest(big_list), file=f)
+    print('Общая площадь недвижемости, выставленная в мае: %d квадратных футов' %ana.count_size_may(big_list), file=f)
     print('%s %d $' %(war[0], war[1]), file=f)
-    print('Средняя стоимасть одного квадратного фута: %.2f $' %analysis.divide_Rent_by_Size(big_list), file=f)
+    print('Средняя стоимасть одного квадратного фута: %.2f $' %ana.divide_Rent_by_Size(big_list), file=f)
     
+charts = Path("charts")
+charts.mkdir(exist_ok=True)
+
+"""
+count_date = ana.count_date(big_list)
+days = count_date[0]
+paid = count_date[1]
+fig1, ax1 = plt.subplots()
+ax1.set_title('цена за один квадратный фут в разное время')
+ax1.set_xlabel('дата')
+ax1.set_ylabel('цена за один квадратный фут')
+ax1.plot(days, paid)
+ax1.set_xticks(days[::30])
+ax1.grid()
+plt.savefig(charts/'01_every_day.png', dpi=150)
+
+courses = ["Python", "Английский", "Дизайн", "Робототехника"]
+students = [34, 21, 17, 28]
+fig2, ax2 = plt.subplots()
+bars = ax2.bar(courses, students)
+ax2.set_title('Запись на факультативы')
+ax2.set_xlabel('Факультатив')
+ax2.set_ylabel('Студенты, чел.')
+ax2.set_ylim(0, 40)
+ax2.bar_label(bars)
+plt.savefig(charts/'02_courses.png', dpi=150)
+"""
