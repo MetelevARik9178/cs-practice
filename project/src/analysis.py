@@ -38,7 +38,7 @@ def Mumbai_vs_Kolkata(list):
     elif Kolkata > Mumbai:
         return 'В Калькутте средняя стоимость недвижемости больше, чем в Мумбаи на', Kolkata - Mumbai
     else:
-        return 'Я сам в шоке, но их там одинаковое количество. Наступающий год: ', 2027
+        return 'Я сам в шоке, но их там одинаковое количество. К слову, с наступающим', 2027
 
 def divide_Rent_by_Size(list):
     ans = 0
@@ -46,8 +46,34 @@ def divide_Rent_by_Size(list):
         ans += int(list[i]['Rent'])/int(list[i]['Size'])
     return ans / len(list)
 
-#def rent(list):
-#    ans = []
-#    for i in range(len(list)):
-#        ans.append(int(list[i]['Rent']))
-#    return ans            
+def rent(list):
+    ans = []
+    for i in range(len(list)):
+        ans.append(int(list[i]['Rent']))
+    return ans
+
+def rent_size(list):
+    ans = []
+    for i in range(len(list)):
+        ans.append([int(list[i]['Rent']), int(list[i]['Size'])])
+    return ans
+
+"""
+def count_date(list):
+    ans = []
+    date = []
+    count_date_book = {}
+    count_date = {}
+    for i in range(len(list)):
+        count_date_book[list[i]['Posted On']] = count_date_book.get(list[i]['Posted On'], 0) + int(list[i]['Rent']) / int(list[i]['Size'])
+        count_date[list[i]['Posted On']] = count_date.get(list[i]['Posted On'], 0) + 1
+        if count_date[list[i]['Posted On']] == 1:
+            date.append(list[i]['Posted On'])
+    date = sorted(date)
+    for i in range(len(count_date)):
+        ans.append(count_date_book[date[i]] / count_date[date[i]])
+    return [date, ans]
+"""
+
+    
+                           
