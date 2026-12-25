@@ -52,13 +52,18 @@ def rent(list):
         ans.append(int(list[i]['Rent']))
     return ans
 
+def size(list):
+    ans = []
+    for i in range(len(list)):
+        ans.append(int(list[i]['Size']))
+    return ans
+
 def rent_size(list):
     ans = []
     for i in range(len(list)):
         ans.append([int(list[i]['Rent']), int(list[i]['Size'])])
     return ans
 
-"""
 def count_date(list):
     ans = []
     date = []
@@ -73,7 +78,25 @@ def count_date(list):
     for i in range(len(count_date)):
         ans.append(count_date_book[date[i]] / count_date[date[i]])
     return [date, ans]
-"""
 
-    
+def count_city(list):
+    ans = []
+    date = []
+    count_date_book = {}
+    count_date = {}
+    for i in range(len(list)):
+        count_date_book[list[i]['City']] = count_date_book.get(list[i]['City'], 0) + int(list[i]['Rent']) / int(list[i]['Size'])
+        count_date[list[i]['City']] = count_date.get(list[i]['City'], 0) + 1
+        if count_date[list[i]['City']] == 1:
+            date.append(list[i]['City'])
+    date = sorted(date)
+    for i in range(len(count_date)):
+        ans.append(count_date_book[date[i]] / count_date[date[i]])
+    return [date, ans]
+
+def divide_Rent_by_Size_not_mid(list):
+    ans = []
+    for i in range(len(list)):
+        ans.append(int(list[i]['Rent'])/int(list[i]['Size']))
+    return ans 
                            
