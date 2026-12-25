@@ -1,0 +1,53 @@
+def mid_BHK(list):
+    mid = 0
+    for i in range(len(list)):
+        mid += int(list[i]['BHK'])
+    return mid / len(list)
+
+def category_with_the_biggest(list):
+    maxi = 0
+    ans = ''
+    for i in range(len(list)):
+        maxi = max(maxi, int(list[i]['Rent']))
+        ans = list[i]['City']
+    return ans
+
+def count_size_may(list):
+    ans = 0
+    for i in range(len(list)):
+        if list[i]['Posted On'][5:7] == '05':
+            ans += int(list[i]['Size'])
+    return ans
+
+def Mumbai_vs_Kolkata(list):
+    Mumbai = 0
+    how_Mumbai = 0
+    Kolkata = 0
+    how_Kolkata = 0
+    for i in range(len(list)):
+        if list[i]['City'] == 'Mumbai':
+            Mumbai += int(list[i]['Rent'])
+            how_Mumbai += 1
+        if list[i]['City'] == 'Kolkata':
+            Mumbai += int(list[i]['Rent'])
+            how_Kolkata += 1
+    Mumbai /= how_Mumbai
+    Kolkata /= how_Kolkata
+    if Mumbai > Kolkata:
+        return 'В Мумбаи средняя стоимость недвижемости больше, чем в Калькутте на', Mumbai - Kolkata
+    elif Kolkata > Mumbai:
+        return 'В Калькутте средняя стоимость недвижемости больше, чем в Мумбаи на', Kolkata - Mumbai
+    else:
+        return 'Я сам в шоке, но их там одинаковое количество. Наступающий год: ', 2027
+
+def divide_Rent_by_Size(list):
+    ans = 0
+    for i in range(len(list)):
+        ans += int(list[i]['Rent'])/int(list[i]['Size'])
+    return ans / len(list)
+
+#def rent(list):
+#    ans = []
+#    for i in range(len(list)):
+#        ans.append(int(list[i]['Rent']))
+#    return ans            
