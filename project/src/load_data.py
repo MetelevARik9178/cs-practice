@@ -61,27 +61,44 @@ with open('results/answers.txt', 'w', encoding='utf-8') as f:
 charts = Path("charts")
 charts.mkdir(exist_ok=True)
 
-"""
 count_date = ana.count_date(big_list)
 days = count_date[0]
-paid = count_date[1]
+paid1 = count_date[1]
 fig1, ax1 = plt.subplots()
 ax1.set_title('цена за один квадратный фут в разное время')
 ax1.set_xlabel('дата')
 ax1.set_ylabel('цена за один квадратный фут')
-ax1.plot(days, paid)
-ax1.set_xticks(days[::30])
+ax1.plot(days, paid1)
+ax1.set_xticks(days[::20])
 ax1.grid()
 plt.savefig(charts/'01_every_day.png', dpi=150)
 
-courses = ["Python", "Английский", "Дизайн", "Робототехника"]
-students = [34, 21, 17, 28]
+count_city = ana.count_city(big_list)
+citys = count_city[0]
+paid2 = count_city[1]
 fig2, ax2 = plt.subplots()
-bars = ax2.bar(courses, students)
-ax2.set_title('Запись на факультативы')
-ax2.set_xlabel('Факультатив')
-ax2.set_ylabel('Студенты, чел.')
-ax2.set_ylim(0, 40)
+bars = ax2.bar(citys, paid2)
+ax2.set_title('цена за один квадратный фут в разных городах')
+ax2.set_xlabel('город')
+ax2.set_ylabel('цена за один квадратный фут')
 ax2.bar_label(bars)
-plt.savefig(charts/'02_courses.png', dpi=150)
-"""
+plt.savefig(charts/'02_citys.png', dpi=150)
+
+count_hm = np.array(ana.divide_Rent_by_Size_not_mid(big_list))
+fig3, ax3 = plt.subplots()
+ax3.set_title('гистограмма по цене за один квадратный фут')
+ax3.set_xlabel('цена за один квадратный фут')
+ax3.set_ylabel('Число недвижемости с таким ценником')
+ax3.hist(count_hm, bins=200)
+ax3.grid(axis='y')
+plt.savefig(charts/'03_count_rent_by_size.png', dpi=150)
+
+study_hours = ana.rent(big_list)
+test_score = ana.size(big_list)
+fig4, ax4 = plt.subplots()
+ax4.set_title('зависимость цены от площади')
+ax4.set_xlabel('цена')
+ax4.set_ylabel('площадь')
+ax4.scatter(study_hours, test_score, s=1)
+plt.savefig(charts/'04_rent_size.png', dpi=150)
+
